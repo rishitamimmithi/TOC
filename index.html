@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pushdown Automaton Simulator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header card">
+        <div class="header__text">
+          <h1 class="header__title">Pushdown Automaton Simulator</h1>
+          <p class="header__subtitle">Interactive ToC Visualizer</p>
+        </div>
+        <div class="header__badge" title="Theory of Computation: PDA simulation">
+          PDA
+        </div>
+      </header>
+
+      <section class="controls card">
+        <div class="controls__grid">
+          <div class="field">
+            <label for="inputString" class="field__label">Enter string</label>
+            <input
+              id="inputString"
+              class="field__input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="e.g. aaabbb or abba"
+            />
+            <div id="inputError" class="field__error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="languageSelect" class="field__label">Language</label>
+            <select id="languageSelect" class="field__select">
+              <option value="anbn">a^n b^n</option>
+              <option value="palindrome">Palindrome</option>
+            </select>
+            <div class="field__hint">Alphabet: <code>a</code>, <code>b</code>. Use <code>Run</code> or <code>Step</code> to simulate.</div>
+          </div>
+        </div>
+
+        <div class="controls__buttons">
+          <button id="runBtn" class="btn btn--primary" type="button">Run</button>
+          <button id="stepBtn" class="btn" type="button">Step</button>
+          <button id="resetBtn" class="btn btn--ghost" type="button">Reset</button>
+        </div>
+
+        <div class="controls__extras">
+          <label for="speedControl" class="speedControl">
+            <span>Run speed</span>
+            <input id="speedControl" type="range" min="120" max="900" step="30" value="420" />
+            <strong id="speedValue">420ms</strong>
+          </label>
+          <label class="toggle">
+            <input id="toggleTransitions" type="checkbox" checked />
+            <span>Show transitions</span>
+          </label>
+          <div id="stepCountDisplay" class="stepCount">Step: 0</div>
+        </div>
+      </section>
+
+      <main class="grid">
+        <section class="panel card">
+          <div class="panel__title">A. Input Tape</div>
+          <div class="panel__content">
+            <div id="tape" class="tape" aria-label="Input tape"></div>
+          </div>
+        </section>
+
+        <section class="panel card">
+          <div class="panel__title">B. Stack Visualization</div>
+          <div class="panel__content">
+            <div id="stack" class="stack" aria-label="Stack visualization"></div>
+          </div>
+        </section>
+
+        <section class="panel card">
+          <div class="panel__title">C. State & Transition</div>
+          <div class="panel__content">
+            <div class="stateRow">
+              <div class="stateRow__label">Current State</div>
+              <div id="currentState" class="chip">q0</div>
+            </div>
+
+            <div class="transitionCard">
+              <div class="transitionCard__label">Active Transition</div>
+              <div id="activeTransition" class="transitionCode"></div>
+            </div>
+
+            <div class="rulesCard">
+              <div class="rulesCard__label">PDA Rules</div>
+              <div id="rulesList" class="rulesList"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel card">
+          <div class="panel__title">D. Step-by-Step Log</div>
+          <div class="panel__content">
+            <div id="log" class="log" aria-label="Simulation log"></div>
+          </div>
+        </section>
+
+        <section class="panel card panel--full">
+          <div class="panel__title">PDA Diagram</div>
+          <div class="panel__content">
+            <div class="diagram">
+              <div class="diagram__state diagram__state--start">q0</div>
+              <div class="diagram__arrow">→</div>
+              <div class="diagram__state">q1 / q_match</div>
+              <div class="diagram__arrow">→</div>
+              <div class="diagram__state diagram__state--accept">q_accept</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="result card">
+        <div class="result__left">
+          <div class="result__title">Result</div>
+          <div id="resultBadge" class="result__badge result__badge--neutral">Waiting to start</div>
+          <div id="resultText" class="result__text">Press <code>Run</code> or <code>Step</code> to begin.</div>
+        </div>
+        <div class="result__right">
+          <div class="result__title">Acceptance Type</div>
+          <div id="acceptanceType" class="result__acceptType">—</div>
+        </div>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
